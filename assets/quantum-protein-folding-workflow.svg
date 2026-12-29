@@ -282,3 +282,273 @@
   
   <g class="stage-card" transform="translate(266, 185)">
     <rect class="pulse-s2" x="0" y="0" width="194" height="450" rx="12" fill="url(#card-fill)" stroke="#22D3EE" stroke-width="1.5" />
+    <path d="M 12 0 L 182 0 Q 194 0 194 12 L 194 38 L 0 38 L 0 12 Q 0 0 12 0 Z" fill="#0F2942" />
+    <rect x="0" y="36" width="194" height="2" fill="url(#grad-cyan)" />
+    <text class="font-main" x="97" y="24" text-anchor="middle" fill="#22D3EE" font-size="11" font-weight="700" letter-spacing="1.1">STAGE 2 · HP MODEL</text>
+
+    <g class="font-main" transform="translate(14, 54)" font-size="10.8" fill="#E2E8F0">
+      <rect x="0" y="0" width="166" height="48" rx="7" fill="#0D1630" stroke="#1E3A5F" stroke-width="1" />
+      <text x="83" y="20" text-anchor="middle" font-weight="600">3D Lattice Initialization</text>
+      <text x="83" y="36" text-anchor="middle" fill="#94A3B8" font-size="9.5">Cubic coordinate grid</text>
+
+      <rect x="0" y="60" width="166" height="48" rx="7" fill="#0D1630" stroke="#1E3A5F" stroke-width="1" />
+      <text x="83" y="80" text-anchor="middle" font-weight="600">Residue Position</text>
+      <text x="83" y="96" text-anchor="middle" fill="#94A3B8" font-size="9.5">Assign (x, y, z) per monomer</text>
+
+      <rect x="0" y="120" width="166" height="48" rx="7" fill="#0D1630" stroke="#1E3A5F" stroke-width="1" />
+      <text x="83" y="140" text-anchor="middle" font-weight="600">Chain Connectivity</text>
+      <text x="83" y="156" text-anchor="middle" fill="#94A3B8" font-size="9.5">Adjacent step constraints</text>
+
+      <rect x="0" y="180" width="166" height="48" rx="7" fill="#0D1630" stroke="#1E3A5F" stroke-width="1" />
+      <text x="83" y="200" text-anchor="middle" font-weight="600">Self-Avoidance</text>
+      <text x="83" y="216" text-anchor="middle" fill="#94A3B8" font-size="9.5">Prevent overlapping sites</text>
+
+      <rect x="0" y="240" width="166" height="48" rx="7" fill="#0D1630" stroke="#1E3A5F" stroke-width="1" />
+      <text x="83" y="260" text-anchor="middle" font-weight="600">H-H Contacts</text>
+      <text x="83" y="276" text-anchor="middle" fill="#94A3B8" font-size="9.5">Detect hydrophobic pairs</text>
+
+      <rect x="0" y="300" width="166" height="58" rx="7" fill="#0D1F38" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1" />
+      <text x="83" y="322" text-anchor="middle" font-weight="600" fill="#22D3EE">Energy Function</text>
+      <text class="font-mono" x="83" y="342" text-anchor="middle" fill="#CBD5E1" font-size="10">E = -∑ (Hᵢ · Hⱼ)</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g class="stage-card" transform="translate(504, 240)">
+    <rect class="pulse-s3" x="0" y="0" width="188" height="340" rx="12" fill="url(#card-fill)" stroke="#8B5CF6" stroke-width="1.5" />
+    <path d="M 12 0 L 176 0 Q 188 0 188 12 L 188 38 L 0 38 L 0 12 Q 0 0 12 0 Z" fill="#1E1740" />
+    <rect x="0" y="36" width="188" height="2" fill="url(#grad-purple)" />
+    <text class="font-main" x="94" y="24" text-anchor="middle" fill="#C4B5FD" font-size="10.8" font-weight="700" letter-spacing="1">STAGE 3 · FORMULATION</text>
+
+    <g class="font-main" transform="translate(14, 58)" font-size="10.8" fill="#E2E8F0">
+      <rect x="0" y="0" width="160" height="52" rx="7" fill="#13112B" stroke="#3B2E6B" stroke-width="1" />
+      <text x="80" y="22" text-anchor="middle" font-weight="600">Binary Variable Encoding</text>
+      <text class="font-mono" x="80" y="39" text-anchor="middle" fill="#A78BFA" font-size="9.5">qᵢ ∈ {0, 1} turn qubits</text>
+
+      <rect x="0" y="66" width="160" height="52" rx="7" fill="#13112B" stroke="#3B2E6B" stroke-width="1" />
+      <text x="80" y="88" text-anchor="middle" font-weight="600">Constraint Formulation</text>
+      <text x="80" y="105" text-anchor="middle" fill="#94A3B8" font-size="9.5">Penalty terms (λ · P)</text>
+
+      <rect x="0" y="132" width="160" height="52" rx="7" fill="#13112B" stroke="#3B2E6B" stroke-width="1" />
+      <text x="80" y="154" text-anchor="middle" font-weight="600">QUBO Construction</text>
+      <text class="font-mono" x="80" y="171" text-anchor="middle" fill="#C4B5FD" font-size="9.5">min xᵀ Q x</text>
+
+      <rect x="0" y="198" width="160" height="60" rx="7" fill="#1B153D" stroke="#8B5CF6" stroke-width="1.2" />
+      <text x="80" y="221" text-anchor="middle" font-weight="700" fill="#C4B5FD">Ising Hamiltonian</text>
+      <text class="font-mono" x="80" y="241" text-anchor="middle" fill="#E2E8F0" font-size="9.5">H_C = ∑ hᵢZᵢ + ∑ JᵢⱼZᵢZⱼ</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <text class="font-main" x="859" y="152" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="1.6">STAGE 4 · HYBRID OPTIMIZATION</text>
+
+  
+  <g class="stage-card" transform="translate(750, 166)">
+    <rect class="pulse-s4q" x="0" y="0" width="218" height="270" rx="12" fill="url(#card-fill)" stroke="#8B5CF6" stroke-width="1.8" filter="url(#filter-purple-glow)" />
+    <path d="M 12 0 L 206 0 Q 218 0 218 12 L 218 34 L 0 34 L 0 12 Q 0 0 12 0 Z" fill="#23184C" />
+    <rect x="0" y="32" width="218" height="2" fill="url(#grad-purple)" />
+    <text class="font-main" x="109" y="22" text-anchor="middle" fill="#C4B5FD" font-size="11" font-weight="700" letter-spacing="1.1">QUANTUM PATH · QAOA</text>
+
+    
+    <g transform="translate(18, 46)">
+      <line x1="0" y1="6" x2="182" y2="6" stroke="#4C1D95" stroke-width="1.5" />
+      <line x1="0" y1="20" x2="182" y2="20" stroke="#4C1D95" stroke-width="1.5" />
+      <rect class="q-node q-node-d1" x="16" y="0" width="22" height="12" rx="2" fill="#7C3AED" />
+      <text x="27" y="9" text-anchor="middle" fill="#FFFFFF" font-size="7.5" class="font-mono">H</text>
+      <rect class="q-node q-node-d1" x="16" y="14" width="22" height="12" rx="2" fill="#7C3AED" />
+      <text x="27" y="23" text-anchor="middle" fill="#FFFFFF" font-size="7.5" class="font-mono">H</text>
+      <rect class="q-node q-node-d2" x="58" y="0" width="38" height="26" rx="3" fill="#5B21B6" stroke="#C4B5FD" stroke-width="0.8" />
+      <text x="77" y="16" text-anchor="middle" fill="#EDE9FE" font-size="7.5" class="font-mono">U(γ)</text>
+      <rect class="q-node q-node-d3" x="114" y="0" width="38" height="26" rx="3" fill="#6D28D9" stroke="#C4B5FD" stroke-width="0.8" />
+      <text x="133" y="16" text-anchor="middle" fill="#EDE9FE" font-size="7.5" class="font-mono">U(β)</text>
+      <circle class="q-node q-node-d1" cx="170" cy="6" r="3.5" fill="#A78BFA" />
+      <circle class="q-node q-node-d2" cx="170" cy="20" r="3.5" fill="#A78BFA" />
+    </g>
+
+    <g class="font-main" transform="translate(14, 84)" font-size="10.2" fill="#E2E8F0">
+      <rect x="0" y="0" width="190" height="22" rx="4" fill="#171236" />
+      <text x="95" y="15" text-anchor="middle">QAOA Initialization</text>
+
+      <rect x="0" y="26" width="190" height="22" rx="4" fill="#171236" />
+      <text x="95" y="41" text-anchor="middle">Cost Hamiltonian (H_C, γ)</text>
+
+      <rect x="0" y="52" width="190" height="22" rx="4" fill="#171236" />
+      <text x="95" y="67" text-anchor="middle">Mixer Hamiltonian (H_M, β)</text>
+
+      <rect x="0" y="78" width="190" height="22" rx="4" fill="#171236" />
+      <text x="95" y="93" text-anchor="middle">Parameterized Quantum Circuit</text>
+
+      <rect x="0" y="104" width="190" height="22" rx="4" fill="#171236" />
+      <text x="95" y="119" text-anchor="middle">Quantum State Measurement</text>
+
+      <rect x="0" y="130" width="190" height="22" rx="4" fill="#1E1748" stroke="#8B5CF6" stroke-width="0.8" />
+      <text x="95" y="145" text-anchor="middle" fill="#DDD6FE" font-weight="600">Classical Parameter Loop</text>
+
+      <rect x="0" y="156" width="190" height="20" rx="4" fill="#2A1D60" />
+      <text x="95" y="170" text-anchor="middle" fill="#C4B5FD" font-weight="700" font-size="9.8">→ Candidate Solution</text>
+    </g>
+  </g>
+
+  
+  <g class="stage-card" transform="translate(750, 456)">
+    <rect class="pulse-s4c" x="0" y="0" width="218" height="218" rx="12" fill="url(#card-fill)" stroke="#10B981" stroke-width="1.8" filter="url(#filter-green-glow)" />
+    <path d="M 12 0 L 206 0 Q 218 0 218 12 L 218 34 L 0 34 L 0 12 Q 0 0 12 0 Z" fill="#0B2E26" />
+    <rect x="0" y="32" width="218" height="2" fill="url(#grad-green)" />
+    <text class="font-main" x="109" y="22" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="700" letter-spacing="1">CLASSICAL PATH · SA</text>
+
+    <g class="font-main" transform="translate(14, 48)" font-size="10.4" fill="#E2E8F0">
+      <rect x="0" y="0" width="190" height="26" rx="5" fill="#0C211E" />
+      <text x="95" y="17" text-anchor="middle">Classical Optimization</text>
+
+      <rect x="0" y="32" width="190" height="26" rx="5" fill="#0C211E" />
+      <text x="95" y="49" text-anchor="middle">Simulated Annealing</text>
+
+      <rect x="0" y="64" width="190" height="26" rx="5" fill="#0C211E" />
+      <text x="95" y="81" text-anchor="middle">Constraint Validation</text>
+
+      <rect x="0" y="96" width="190" height="26" rx="5" fill="#0C211E" />
+      <text x="95" y="113" text-anchor="middle">Energy Evaluation</text>
+
+      <rect x="0" y="128" width="190" height="26" rx="5" fill="#10382E" stroke="#10B981" stroke-width="0.9" />
+      <text x="95" y="145" text-anchor="middle" fill="#6EE7B7" font-weight="700" font-size="10">→ Candidate Solution</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g class="stage-card" transform="translate(1026, 240)">
+    <rect class="pulse-s5" x="0" y="0" width="186" height="340" rx="12" fill="url(#card-fill)" stroke="#22D3EE" stroke-width="1.5" />
+    <path d="M 12 0 L 174 0 Q 186 0 186 12 L 186 38 L 0 38 L 0 12 Q 0 0 12 0 Z" fill="#0F2942" />
+    <rect x="0" y="36" width="186" height="2" fill="url(#grad-cyan)" />
+    <text class="font-main" x="93" y="24" text-anchor="middle" fill="#22D3EE" font-size="10.8" font-weight="700" letter-spacing="1">STAGE 5 · EVALUATION</text>
+
+    <g class="font-main" transform="translate(13, 56)" font-size="10.5" fill="#E2E8F0">
+      <rect x="0" y="0" width="160" height="44" rx="6" fill="#0D1630" stroke="#1E3A5F" stroke-width="1" />
+      <text x="80" y="19" text-anchor="middle" font-weight="600">Compare Solutions</text>
+      <text x="80" y="34" text-anchor="middle" fill="#94A3B8" font-size="9.2">QAOA vs. Simulated Annealing</text>
+
+      <rect x="0" y="54" width="160" height="42" rx="6" fill="#0D1630" stroke="#1E3A5F" stroke-width="1" />
+      <text x="80" y="79" text-anchor="middle" font-weight="600">Validate Conformation</text>
+
+      <rect x="0" y="106" width="160" height="42" rx="6" fill="#0D1630" stroke="#1E3A5F" stroke-width="1" />
+      <text x="80" y="131" text-anchor="middle" font-weight="600">Calculate Final Energy</text>
+
+      <rect x="0" y="158" width="160" height="42" rx="6" fill="#0D1630" stroke="#1E3A5F" stroke-width="1" />
+      <text x="80" y="183" text-anchor="middle" font-weight="600">Analyze Runtime</text>
+
+      <rect x="0" y="210" width="160" height="48" rx="6" fill="#0D223C" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1" />
+      <text x="80" y="231" text-anchor="middle" font-weight="700" fill="#22D3EE">Evaluate Solution</text>
+      <text x="80" y="247" text-anchor="middle" fill="#CBD5E1" font-size="9.2">Quality &amp; Optimality</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g class="stage-card" transform="translate(1244, 210)">
+    <rect class="pulse-s6" x="0" y="0" width="162" height="400" rx="12" fill="url(#card-fill)" stroke="#22D3EE" stroke-width="1.8" filter="url(#filter-cyan-glow)" />
+    <path d="M 12 0 L 150 0 Q 162 0 162 12 L 162 38 L 0 38 L 0 12 Q 0 0 12 0 Z" fill="#0B3348" />
+    <rect x="0" y="36" width="162" height="2" fill="url(#grad-cyan)" />
+    <text class="font-main" x="81" y="24" text-anchor="middle" fill="#67E8F9" font-size="10.8" font-weight="700" letter-spacing="1">STAGE 6 · OUTPUT</text>
+
+    
+    <g transform="translate(26, 52)">
+      <rect class="out-glow" x="0" y="0" width="110" height="82" rx="8" fill="#061626" stroke="#22D3EE" stroke-opacity="0.5" stroke-width="1" />
+      
+      <line x1="32" y1="24" x2="72" y2="28" stroke="#22D3EE" stroke-width="1.2" stroke-dasharray="3 3" />
+      <line x1="36" y1="54" x2="72" y2="28" stroke="#22D3EE" stroke-width="1.2" stroke-dasharray="3 3" />
+      
+      <polyline points="20,62 36,54 32,24 54,16 72,28 84,56 62,64" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linejoin="round" />
+      
+      <circle cx="20" cy="62" r="4.5" fill="#0F172A" stroke="#22D3EE" stroke-width="1.4" />
+      <circle cx="36" cy="54" r="5" fill="#8B5CF6" stroke="#DDD6FE" stroke-width="1" />
+      <circle cx="32" cy="24" r="5" fill="#8B5CF6" stroke="#DDD6FE" stroke-width="1" />
+      <circle cx="54" cy="16" r="4.5" fill="#0F172A" stroke="#22D3EE" stroke-width="1.4" />
+      <circle cx="72" cy="28" r="5" fill="#8B5CF6" stroke="#DDD6FE" stroke-width="1" />
+      <circle cx="84" cy="56" r="4.5" fill="#0F172A" stroke="#22D3EE" stroke-width="1.4" />
+      <circle cx="62" cy="64" r="5" fill="#8B5CF6" stroke="#DDD6FE" stroke-width="1" />
+    </g>
+
+    <g class="font-main" transform="translate(12, 148)" font-size="10" fill="#E2E8F0">
+      <rect x="0" y="0" width="138" height="38" rx="6" fill="#0C2036" stroke="#22D3EE" stroke-opacity="0.4" stroke-width="1" />
+      <text x="69" y="17" text-anchor="middle" font-weight="600">Optimized 3D</text>
+      <text x="69" y="30" text-anchor="middle" fill="#67E8F9" font-size="9.5">Protein Structure</text>
+
+      <rect x="0" y="46" width="138" height="38" rx="6" fill="#0C2036" />
+      <text x="69" y="63" text-anchor="middle" font-weight="600">Hydrophobic</text>
+      <text x="69" y="76" text-anchor="middle" fill="#94A3B8" font-size="9.2">Interaction Visual</text>
+
+      <rect x="0" y="92" width="138" height="38" rx="6" fill="#0C2036" />
+      <text x="69" y="109" text-anchor="middle" font-weight="600">Energy Comparison</text>
+      <text x="69" y="122" text-anchor="middle" fill="#94A3B8" font-size="9.2">Graph</text>
+
+      <rect x="0" y="138" width="138" height="38" rx="6" fill="#0C2036" />
+      <text x="69" y="161" text-anchor="middle" font-weight="600">Performance Analysis</text>
+
+      <rect x="0" y="184" width="138" height="42" rx="6" fill="#0D2B42" stroke="#22D3EE" stroke-width="1" />
+      <text x="69" y="203" text-anchor="middle" font-weight="700" fill="#67E8F9">Interactive 3D</text>
+      <text x="69" y="216" text-anchor="middle" fill="#CBD5E1" font-size="9.2">Visualization</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g>
+    
+    <path d="M 222 410 L 266 410" class="flow-cyan" marker-end="url(#arrow-cyan)" />
+    <circle r="3.5" fill="#22D3EE" filter="url(#filter-cyan-glow)">
+      <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#path-1-2" /></animateMotion>
+    </circle>
+
+    
+    <path d="M 460 410 L 504 410" class="flow-cyan" marker-end="url(#arrow-cyan)" />
+    <circle r="3.5" fill="#22D3EE" filter="url(#filter-cyan-glow)">
+      <animateMotion dur="2s" begin="0.6s" repeatCount="indefinite"><mpath href="#path-2-3" /></animateMotion>
+    </circle>
+
+    
+    <path d="M 692 365 C 722 365, 720 265, 750 265" class="flow-purple" marker-end="url(#arrow-purple)" />
+    <circle r="4" fill="#A78BFA" filter="url(#filter-purple-glow)">
+      <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#path-3-4q" /></animateMotion>
+    </circle>
+
+    
+    <path d="M 692 455 C 722 455, 720 560, 750 560" class="flow-green" marker-end="url(#arrow-green)" />
+    <circle r="4" fill="#34D399" filter="url(#filter-green-glow)">
+      <animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite"><mpath href="#path-3-4c" /></animateMotion>
+    </circle>
+
+    
+    <path d="M 968 265 C 998 265, 996 365, 1026 365" class="flow-purple" marker-end="url(#arrow-purple)" />
+    <circle r="4" fill="#A78BFA" filter="url(#filter-purple-glow)">
+      <animateMotion dur="2.2s" begin="0.9s" repeatCount="indefinite"><mpath href="#path-4q-5" /></animateMotion>
+    </circle>
+
+    
+    <path d="M 968 560 C 998 560, 996 455, 1026 455" class="flow-green" marker-end="url(#arrow-green)" />
+    <circle r="4" fill="#34D399" filter="url(#filter-green-glow)">
+      <animateMotion dur="2.4s" begin="1.1s" repeatCount="indefinite"><mpath href="#path-4c-5" /></animateMotion>
+    </circle>
+
+    
+    <path d="M 1212 410 L 1244 410" class="flow-cyan" marker-end="url(#arrow-cyan)" />
+    <circle r="3.8" fill="#67E8F9" filter="url(#filter-cyan-glow)">
+      <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#path-5-6" /></animateMotion>
+    </circle>
+  </g>
+
+  
+  <g transform="translate(170, 738)">
+    <rect x="0" y="0" width="1100" height="44" rx="22" fill="#0B1128" stroke="#1E293B" stroke-width="1.2" />
+    <rect x="0" y="0" width="1100" height="44" rx="22" fill="none" stroke="url(#grad-hybrid)" stroke-width="1" stroke-opacity="0.45" />
+    <text class="font-main" x="550" y="27" text-anchor="middle" fill="#E2E8F0" font-size="13.5" font-weight="700" letter-spacing="1.6">
+      HP MODEL  <tspan fill="#22D3EE">→</tspan>  QUBO / ISING  <tspan fill="#8B5CF6">→</tspan>  QAOA + CLASSICAL OPTIMIZATION  <tspan fill="#10B981">→</tspan>  3D PROTEIN STRUCTURE
+    </text>
+  </g>
+</svg>
