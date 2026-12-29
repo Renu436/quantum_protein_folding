@@ -4,8 +4,7 @@
 
 **An interactive quantum-classical protein folding simulation platform that visualizes protein structures, compares energy optimization approaches, and explores quantum computing applications in computational biology.**
 
-[![Live Demo](https://img.shields.io/website?url=https%3A%2F%2Fquantum-protein-folding.vercel.app%2F&label=Vercel%20Live%20Demo&style=flat-square)](https://quantum-protein-folding.vercel.app/)
-[![Backend API](https://img.shields.io/website?url=https%3A%2F%2Fquantum-protein-folding-api.onrender.com%2Fdocs&label=Render%20API&style=flat-square)](https://quantum-protein-folding-api.onrender.com/docs)
+[![Live Demo](https://img.shields.io/website?url=https%3A%2F%2Fquantum-protein-folding.vercel.app%2F&label=Live%20Demo&style=flat-square)](https://quantum-protein-folding.vercel.app/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/Frontend-React_19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
@@ -17,7 +16,6 @@
 
 <p>
   <a href="https://quantum-protein-folding.vercel.app/">Live Application</a> ·
-  <a href="https://quantum-protein-folding-api.onrender.com/docs">API Documentation</a> ·
   <a href="https://github.com/Renu436/quantum_protein_folding">GitHub Repository</a>
 </p>
 
@@ -29,18 +27,12 @@
 
 ## ◈ Live Demo
 
-The platform is deployed and publicly reachable:
+The platform is publicly reachable:
 
 - 🚀 **Launch Live Application:** <https://quantum-protein-folding.vercel.app/>
-- ⚙️ **Backend API (base URL):** <https://quantum-protein-folding-api.onrender.com> — API surface is `POST /simulate`; the root path intentionally returns 404 because no `/` route is defined
-- 📚 **API Documentation (Swagger):** <https://quantum-protein-folding-api.onrender.com/docs>
 
-The React frontend is hosted on **Vercel** and the FastAPI backend is hosted on **Render**. The frontend
-reads the backend URL from the `VITE_API_BASE_URL` environment variable, so the deployed UI talks to the
-Render API while local development falls back to `http://127.0.0.1:8000`.
-
-> Note: the Render service runs on a free instance and can sleep when idle; the first request after a
-> pause may take extra seconds while the service wakes.
+The deployed application runs the full pipeline end to end: enter an HP sequence, run the simulation,
+and explore the results dashboard, energy analysis, and interactive 3D protein viewer.
 
 ---
 
@@ -76,9 +68,9 @@ metrics, charts, and an interactive 3D structure.
 
 ```mermaid
 flowchart LR
-    U["User"] --> F["React Frontend (Vercel)
+    U["User"] --> F["React Frontend
     Sequence input · Validation · Results · Charts · 3D Viewer"]
-    F -->|"POST /simulate { sequence }"| B["FastAPI Backend (Render)"]
+    F -->|"POST /simulate { sequence }"| B["FastAPI Backend"]
     B --> P["Protein Folding Simulation
     HP validation · 3D lattice folds · Energy evaluation"]
     P --> C["Classical Optimization
@@ -150,13 +142,6 @@ Documented from the actual repository files (`requirements.txt`, `frontend/packa
 | NumPy | Numerical support and RNG |
 | Qiskit | QAOA execution via `SparsePauliOp` Hamiltonians |
 | Simulated annealing (pure Python) | Classical baseline implemented in `classical/simulated_annealing.py` |
-
-### Deployment
-
-| Platform | Role |
-|---|---|
-| Vercel | Static frontend hosting and builds |
-| Render | FastAPI backend hosting |
 
 ---
 
@@ -232,23 +217,7 @@ Response fields:
 | `time_quantum` | Wall-clock seconds spent in the quantum stage |
 
 Invalid input returns HTTP 200 with `{"error": "Invalid sequence"}`, which the frontend surfaces as an
-error state. Interactive schema explorer: <https://quantum-protein-folding-api.onrender.com/docs>
-
----
-
-## ◈ Deployment Configuration
-
-The frontend reads its backend base URL from one build-time environment variable:
-
-```env
-VITE_API_BASE_URL=https://quantum-protein-folding-api.onrender.com
-```
-
-This variable configures the frontend to communicate with the deployed Render API. When it is absent
-(local development), the frontend falls back to `http://127.0.0.1:8000`. Production builds fail
-deliberately if no API URL is configured, so a bundle can never silently ship the localhost fallback;
-`npm run build:local` opts into an intentional local-backend production build. No secrets, credentials,
-or private environment variables are required or documented here.
+error state.
 
 ---
 
@@ -302,7 +271,7 @@ Frontend: <http://localhost:5173>. The dev server falls back to the local backen
 Optional checks:
 
 ```bash
-npm run build          # production build (requires VITE_API_BASE_URL)
+npm run build          # production build
 npm run build:local    # production build intentionally targeting the local backend
 python scripts/smoke_test.py   # boots uvicorn and exercises POST /simulate
 ```
