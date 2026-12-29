@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/quantum-protein-folding-workflow.svg" alt="Quantum Protein Folding: Hybrid Quantum-Classical Optimization Pipeline" width="100%" />
+</p>
+
  <div align="center">
 
 # 🧬 QUANTUM PROTEIN FOLDING
