@@ -1,1 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" width="100%" height="auto" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Quantum Protein Folding: Hybrid Quantum-Classical Optimization Pipeline</title>
+  <desc id="svg-desc">A 6-stage scientific workflow diagram showing the complete pipeline from HP protein sequence input, 3D HP lattice model construction, QUBO/Ising optimization formulation, parallel Quantum (QAOA) and Classical (Simulated Annealing) branches, solution evaluation, and final optimized 3D protein structure output.</desc>
 
+  <defs>
+    
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050712">
+        <animate attributeName="stop-color" values="#050712;#080B1A;#050712" dur="14s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="50%" stop-color="#080B1A">
+        <animate attributeName="stop-color" values="#080B1A;#0E132B;#080B1A" dur="14s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#070A16">
+        <animate attributeName="stop-color" values="#070A16;#0B1226;#070A16" dur="14s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+
+    
+    <radialGradient id="glow-quantum" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-classical" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="grad-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="grad-purple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A78BFA" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="grad-green" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="grad-hybrid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="50%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+    
+    <linearGradient id="card-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111834" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#0B1024" stop-opacity="0.98" />
+    </linearGradient>
+
+    
+    <pattern id="grid-pattern" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#334155" fill-opacity="0.35" />
+    </pattern>
+
+    
+    <filter id="filter-cyan-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="filter-purple-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="filter-green-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#22D3EE" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8B5CF6" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#10B981" />
+    </marker>
+
+    
+    <path id="path-1-2" d="M 222 410 L 266 410" fill="none" />
+    <path id="path-2-3" d="M 460 410 L 504 410" fill="none" />
+    <path id="path-3-4q" d="M 692 365 C 722 365, 720 265, 750 265" fill="none" />
+    <path id="path-3-4c" d="M 692 455 C 722 455, 720 560, 750 560" fill="none" />
+    <path id="path-4q-5" d="M 968 265 C 998 265, 996 365, 1026 365" fill="none" />
+    <path id="path-4c-5" d="M 968 560 C 998 560, 996 455, 1026 455" fill="none" />
+    <path id="path-5-6" d="M 1212 410 L 1244 410" fill="none" />
+  </defs>
+
+  <style>
+    .font-main { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Dashed Flow Lines */
+    .flow-cyan {
+      stroke: #22D3EE;
+      stroke-width: 2;
+      stroke-dasharray: 6 6;
+      fill: none;
+      opacity: 0.85;
+      animation: dashFlow 1.4s linear infinite;
+    }
+    .flow-purple {
+      stroke: #8B5CF6;
+      stroke-width: 2.2;
+      stroke-dasharray: 6 6;
+      fill: none;
+      opacity: 0.9;
+      animation: dashFlow 1.1s linear infinite;
+    }
+    .flow-green {
+      stroke: #10B981;
+      stroke-width: 2.2;
+      stroke-dasharray: 6 6;
+      fill: none;
+      opacity: 0.9;
+      animation: dashFlow 1.2s linear infinite;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+
+    /* Sequential Stage Glows */
+    .stage-card {
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .stage-card:hover {
+      filter: brightness(1.16);
+    }
+
+    .pulse-s1 { animation: borderPulseCyan 9s ease-in-out infinite 0s; }
+    .pulse-s2 { animation: borderPulseCyan 9s ease-in-out infinite 1.5s; }
+    .pulse-s3 { animation: borderPulsePurple 9s ease-in-out infinite 3s; }
+    .pulse-s4q { animation: borderPulsePurple 3.6s ease-in-out infinite 0.2s; }
+    .pulse-s4c { animation: borderPulseGreen 3.6s ease-in-out infinite 0.8s; }
+    .pulse-s5 { animation: borderPulseCyan 9s ease-in-out infinite 6s; }
+    .pulse-s6 { animation: borderPulseCyan 4s ease-in-out infinite 0s; }
+
+    @keyframes borderPulseCyan {
+      0%, 100% { stroke-opacity: 0.45; }
+      18% { stroke-opacity: 1; }
+      38% { stroke-opacity: 0.45; }
+    }
+    @keyframes borderPulsePurple {
+      0%, 100% { stroke-opacity: 0.5; }
+      50% { stroke-opacity: 1; }
+    }
+    @keyframes borderPulseGreen {
+      0%, 100% { stroke-opacity: 0.5; }
+      50% { stroke-opacity: 1; }
+    }
+
+    /* Quantum Node Pulse */
+    .q-node {
+      animation: qNodePulse 2.4s ease-in-out infinite;
+    }
+    @keyframes qNodePulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .q-node-d1 { animation-delay: 0s; }
+    .q-node-d2 { animation-delay: 0.5s; }
+    .q-node-d3 { animation-delay: 1s; }
+
+    /* Output 3D Node Shimmer */
+    .out-glow {
+      animation: outShimmer 3.2s ease-in-out infinite;
+    }
+    @keyframes outShimmer {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.95; }
+    }
+  </style>
+
+  
+  <rect width="1440" height="820" fill="url(#bg-grad)" />
+  <rect width="1440" height="820" fill="url(#grid-pattern)" />
+
+  
+  <ellipse cx="860" cy="265" rx="220" ry="150" fill="url(#glow-quantum)" />
+  <ellipse cx="860" cy="560" rx="220" ry="140" fill="url(#glow-classical)" />
+  <ellipse cx="1335" cy="410" rx="160" ry="200" fill="url(#glow-cyan)" />
+
+  
+  <rect x="18" y="18" width="1404" height="784" rx="16" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+  
+  <g class="font-main" text-anchor="middle">
+    <rect x="520" y="34" width="400" height="3" rx="1.5" fill="url(#grad-hybrid)" opacity="0.9" />
+    <text x="720" y="72" fill="#F8FAFC" font-size="28" font-weight="800" letter-spacing="3.5">QUANTUM PROTEIN FOLDING</text>
+    <text x="720" y="97" fill="#22D3EE" font-size="13" font-weight="600" letter-spacing="2.8">HYBRID QUANTUM-CLASSICAL OPTIMIZATION PIPELINE</text>
+  </g>
+
+  
+  <g class="font-main" font-size="10.5" font-weight="600" transform="translate(500, 114)">
+    <circle cx="8" cy="5" r="4" fill="#8B5CF6" />
+    <text x="18" y="9" fill="#CBD5E1">Quantum (QAOA)</text>
+    <circle cx="148" cy="5" r="4" fill="#10B981" />
+    <text x="158" y="9" fill="#CBD5E1">Classical (SA)</text>
+    <circle cx="278" cy="5" r="4" fill="#22D3EE" />
+    <text x="288" y="9" fill="#CBD5E1">Model / Evaluation / Output</text>
+  </g>
+
+  
+  
+  
+  <g class="stage-card" transform="translate(34, 240)">
+    <rect class="pulse-s1" x="0" y="0" width="188" height="340" rx="12" fill="url(#card-fill)" stroke="#22D3EE" stroke-width="1.5" />
+    <path d="M 12 0 L 176 0 Q 188 0 188 12 L 188 38 L 0 38 L 0 12 Q 0 0 12 0 Z" fill="#0F2942" />
+    <rect x="0" y="36" width="188" height="2" fill="url(#grad-cyan)" />
+    <text class="font-main" x="94" y="24" text-anchor="middle" fill="#22D3EE" font-size="11" font-weight="700" letter-spacing="1.2">STAGE 1 · INPUT</text>
+
+    <g class="font-main" transform="translate(14, 58)">
+      
+      <rect x="0" y="0" width="160" height="46" rx="7" fill="#0D1630" stroke="#1E3A5F" stroke-width="1" />
+      <text x="80" y="20" text-anchor="middle" fill="#F1F5F9" font-size="11" font-weight="600">Protein Sequence Input</text>
+      <text class="font-mono" x="80" y="36" text-anchor="middle" fill="#22D3EE" font-size="10.5">HPPHHPHPH</text>
+
+      
+      <g transform="translate(8, 62)">
+        <line x1="12" y1="12" x2="132" y2="12" stroke="#334155" stroke-width="2" />
+        <circle cx="12" cy="12" r="6.5" fill="#8B5CF6" stroke="#C4B5FD" stroke-width="1" />
+        <circle cx="27" cy="12" r="6.5" fill="#0F172A" stroke="#22D3EE" stroke-width="1.5" />
+        <circle cx="42" cy="12" r="6.5" fill="#0F172A" stroke="#22D3EE" stroke-width="1.5" />
+        <circle cx="57" cy="12" r="6.5" fill="#8B5CF6" stroke="#C4B5FD" stroke-width="1" />
+        <circle cx="72" cy="12" r="6.5" fill="#8B5CF6" stroke="#C4B5FD" stroke-width="1" />
+        <circle cx="87" cy="12" r="6.5" fill="#0F172A" stroke="#22D3EE" stroke-width="1.5" />
+        <circle cx="102" cy="12" r="6.5" fill="#8B5CF6" stroke="#C4B5FD" stroke-width="1" />
+        <circle cx="117" cy="12" r="6.5" fill="#0F172A" stroke="#22D3EE" stroke-width="1.5" />
+        <circle cx="132" cy="12" r="6.5" fill="#8B5CF6" stroke="#C4B5FD" stroke-width="1" />
+        <text x="12" y="30" text-anchor="middle" fill="#94A3B8" font-size="8.5" class="font-mono">H</text>
+        <text x="27" y="30" text-anchor="middle" fill="#94A3B8" font-size="8.5" class="font-mono">P</text>
+        <text x="42" y="30" text-anchor="middle" fill="#94A3B8" font-size="8.5" class="font-mono">P</text>
+        <text x="57" y="30" text-anchor="middle" fill="#94A3B8" font-size="8.5" class="font-mono">H</text>
+        <text x="72" y="30" text-anchor="middle" fill="#94A3B8" font-size="8.5" class="font-mono">H</text>
+        <text x="87" y="30" text-anchor="middle" fill="#94A3B8" font-size="8.5" class="font-mono">P</text>
+        <text x="102" y="30" text-anchor="middle" fill="#94A3B8" font-size="8.5" class="font-mono">H</text>
+        <text x="117" y="30" text-anchor="middle" fill="#94A3B8" font-size="8.5" class="font-mono">P</text>
+        <text x="132" y="30" text-anchor="middle" fill="#94A3B8" font-size="8.5" class="font-mono">H</text>
+      </g>
+
+      
+      <g transform="translate(18, 108)" font-size="9.5" fill="#94A3B8">
+        <circle cx="5" cy="-3" r="4" fill="#8B5CF6" />
+        <text x="14" y="0">H: Hydrophobic</text>
+        <circle cx="94" cy="-3" r="4" fill="#0F172A" stroke="#22D3EE" stroke-width="1.2" />
+        <text x="103" y="0">P: Polar</text>
+      </g>
+
+      
+      <rect x="0" y="132" width="160" height="44" rx="7" fill="#0D1630" stroke="#1E3A5F" stroke-width="1" />
+      <text x="80" y="151" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">Sequence Validation</text>
+      <text x="80" y="166" text-anchor="middle" fill="#94A3B8" font-size="9.5">Verify H/P alphabet &amp; length</text>
+
+      
+      <rect x="0" y="190" width="160" height="48" rx="7" fill="#0D1630" stroke="#1E3A5F" stroke-width="1" />
+      <text x="80" y="210" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">HP Encoding</text>
+      <text x="80" y="226" text-anchor="middle" fill="#94A3B8" font-size="9.5">H → 1, P → 0 binary vector</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g class="stage-card" transform="translate(266, 185)">
+    <rect class="pulse-s2" x="0" y="0" width="194" height="450" rx="12" fill="url(#card-fill)" stroke="#22D3EE" stroke-width="1.5" />
