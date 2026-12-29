@@ -1,50 +1,61 @@
-<p align="center">
-  <img src="assets/quantum-protein-folding-workflow.svg" alt="Quantum Protein Folding: Hybrid Quantum-Classical Optimization Pipeline" width="100%" />
-</p>
+<div align="center">
 
- <div align="center">
+# Quantum Protein Folding
 
-# 🧬 QUANTUM PROTEIN FOLDING
+**An interactive quantum-classical protein folding simulation platform that visualizes protein structures, compares energy optimization approaches, and explores quantum computing applications in computational biology.**
 
-### Hybrid Quantum-Classical 3D Protein Folding Using HP Model and QAOA
-
-**Exploring the intersection of Quantum Computing, Computational Biology, and Optimization.**
-
-<p>
-  <img src="https://img.shields.io/badge/Quantum_Computing-QAOA-8B5CF6?style=for-the-badge&logo=atom&logoColor=white" />
-  <img src="https://img.shields.io/badge/Protein_Folding-3D-06B6D4?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Optimization-Hybrid-10B981?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Research-Project-F59E0B?style=for-the-badge" />
-</p>
+[![Live Demo](https://img.shields.io/website?url=https%3A%2F%2Fquantum-protein-folding.vercel.app%2F&label=Vercel%20Live%20Demo&style=flat-square)](https://quantum-protein-folding.vercel.app/)
+[![Backend API](https://img.shields.io/website?url=https%3A%2F%2Fquantum-protein-folding-api.onrender.com%2Fdocs&label=Render%20API&style=flat-square)](https://quantum-protein-folding-api.onrender.com/docs)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/Frontend-React_19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![JavaScript](https://img.shields.io/badge/Language-JavaScript_(JSX)-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Vite](https://img.shields.io/badge/Build-Vite-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Three.js](https://img.shields.io/badge/3D-Three.js%20%2B%20R3F-049EF4?style=flat-square)](https://threejs.org/)
+[![Qiskit](https://img.shields.io/badge/Quantum-Qiskit-6929C4?style=flat-square&logo=qiskit&logoColor=white)](https://qiskit.org/)
+[![NumPy](https://img.shields.io/badge/Numerics-NumPy-013243?style=flat-square&logo=numpy&logoColor=white)](https://numpy.org/)
 
 <p>
-  <a href="https://github.com/Renu436/quantum_protein_folding">
-    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=flat&logo=github" />
-  </a>
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/React-Vite-61DAFB?style=flat&logo=react&logoColor=black" />
-  <img src="https://img.shields.io/badge/Qiskit-Quantum_Computing-6929C4?style=flat&logo=qiskit&logoColor=white" />
+  <a href="https://quantum-protein-folding.vercel.app/">Live Application</a> ·
+  <a href="https://quantum-protein-folding-api.onrender.com/docs">API Documentation</a> ·
+  <a href="https://github.com/Renu436/quantum_protein_folding">GitHub Repository</a>
 </p>
 
-<br/>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:080B1A,50:172554,100:312E81&height=3" width="100%" />
-
-**From amino acid sequences to optimized 3D structures — powered by hybrid quantum-classical optimization.**
+<img src="assets/quantum-protein-folding-workflow.svg" alt="Quantum Protein Folding: Hybrid Quantum-Classical Optimization Pipeline" width="100%" />
 
 </div>
 
 ---
 
+## ◈ Live Demo
+
+The platform is deployed and publicly reachable:
+
+- 🚀 **Launch Live Application:** <https://quantum-protein-folding.vercel.app/>
+- ⚙️ **Backend API (base URL):** <https://quantum-protein-folding-api.onrender.com> — API surface is `POST /simulate`; the root path intentionally returns 404 because no `/` route is defined
+- 📚 **API Documentation (Swagger):** <https://quantum-protein-folding-api.onrender.com/docs>
+
+The React frontend is hosted on **Vercel** and the FastAPI backend is hosted on **Render**. The frontend
+reads the backend URL from the `VITE_API_BASE_URL` environment variable, so the deployed UI talks to the
+Render API while local development falls back to `http://127.0.0.1:8000`.
+
+> Note: the Render service runs on a free instance and can sleep when idle; the first request after a
+> pause may take extra seconds while the service wakes.
+
+---
+
 ## ◈ Overview
 
-**Quantum Protein Folding** is a research-oriented computational project that explores the application of quantum optimization techniques to the protein folding problem.
+**Quantum Protein Folding** is a research-oriented computational project that explores the application of
+quantum optimization techniques to the protein folding problem.
 
-The system uses the **Hydrophobic-Polar (HP) model** to represent protein sequences and formulates the folding process as an optimization problem.
+The system uses the **Hydrophobic-Polar (HP) model** to represent protein sequences and formulates the
+folding process as an optimization problem. By integrating the **Quantum Approximate Optimization Algorithm
+(QAOA)** with classical optimization techniques, the project investigates how quantum-inspired approaches
+can contribute to finding low-energy protein conformations.
 
-By integrating the **Quantum Approximate Optimization Algorithm (QAOA)** with classical optimization techniques, the project investigates how quantum-inspired approaches can contribute to finding low-energy protein conformations.
-
-The platform combines scientific computation, quantum algorithms, backend services, and interactive 3D visualization into a unified application.
+The platform combines scientific computation, quantum algorithms, backend services, and interactive 3D
+visualization into a unified application.
 
 ### Research Objectives
 
@@ -57,9 +68,330 @@ The platform combines scientific computation, quantum algorithms, backend servic
 
 ---
 
+## ◈ Architecture
+
+The deployed system flows from the user's browser through the React frontend to the FastAPI service,
+which runs the hybrid folding pipeline and returns real simulation output that the frontend renders as
+metrics, charts, and an interactive 3D structure.
+
+```mermaid
+flowchart LR
+    U["User"] --> F["React Frontend (Vercel)
+    Sequence input · Validation · Results · Charts · 3D Viewer"]
+    F -->|"POST /simulate { sequence }"| B["FastAPI Backend (Render)"]
+    B --> P["Protein Folding Simulation
+    HP validation · 3D lattice folds · Energy evaluation"]
+    P --> C["Classical Optimization
+    Simulated annealing baseline · Energy trajectory"]
+    P --> Q["Quantum Optimization
+    QUBO → Ising → Pauli Hamiltonian → QAOA"]
+    C --> R["Simulation Results
+    Energies · Runtimes · Lattice positions · Folding frames"]
+    Q --> R
+    R -->|"JSON response"| F
+    F --> V["3D Protein Visualization (React Three Fiber)"]
+    F --> E["Energy Analysis Charts (Recharts)"]
+
+    style U fill:#0b1120,stroke:#38bdf8,color:#e2e8f0
+    style F fill:#172554,stroke:#38bdf8,color:#e2e8f0
+    style B fill:#0f172a,stroke:#a78bfa,color:#e2e8f0
+    style P fill:#111827,stroke:#22d3ee,color:#e2e8f0
+    style C fill:#064e3b,stroke:#34d399,color:#e2e8f0
+    style Q fill:#312e81,stroke:#a78bfa,color:#e2e8f0
+    style R fill:#164e63,stroke:#22d3ee,color:#e2e8f0
+    style V fill:#1e1b4b,stroke:#818cf8,color:#e2e8f0
+    style E fill:#0c4a6e,stroke:#22d3ee,color:#e2e8f0
+```
+
+### Module Responsibilities
+
+| Module | Responsibility |
+|---|---|
+| `frontend/` | React dashboard: sequence workspace, execution controls, results, 3D viewer, energy analysis |
+| `main.py` | FastAPI app, CORS policy, `/simulate` orchestration |
+| `protein/` | HP sequence validation, 3D lattice fold generation, contact energy, folding frames |
+| `quantum/` | QUBO construction, Ising conversion, Pauli Hamiltonian, QAOA execution |
+| `classical/` | Simulated annealing baseline (`monte_carlo.py` is a legacy module not used by `/simulate`) |
+| `utils/` | Execution timing helpers |
+| `scripts/` | Backend smoke test that boots uvicorn and exercises `/simulate` |
+| `tests/` | QUBO/Ising unit tests |
+
+---
+
+## ◈ Technology Stack
+
+Documented from the actual repository files (`requirements.txt`, `frontend/package.json`).
+
+### Frontend (`frontend/`)
+
+| Technology | Role |
+|---|---|
+| React 19 + JavaScript (JSX) | Application UI |
+| Vite 7 | Development server and production builds |
+| Tailwind CSS 4 | Styling and glassmorphism design system |
+| Three.js + React Three Fiber + Drei | Interactive 3D lattice visualization (lazy-loaded chunk) |
+| Recharts | Annealing-energy and comparison charts |
+| Framer Motion | Page, card, and result animations (respects reduced-motion) |
+| Lucide React | Icon set |
+| Fetch API | Async `POST /simulate` requests with timeout and error handling |
+
+### Backend
+
+| Technology | Role |
+|---|---|
+| Python 3.10+ | Runtime |
+| FastAPI | HTTP API and request validation (Pydantic model) |
+| Uvicorn | ASGI server |
+
+### Scientific Computing
+
+| Technology | Role |
+|---|---|
+| NumPy | Numerical support and RNG |
+| Qiskit | QAOA execution via `SparsePauliOp` Hamiltonians |
+| Simulated annealing (pure Python) | Classical baseline implemented in `classical/simulated_annealing.py` |
+
+### Deployment
+
+| Platform | Role |
+|---|---|
+| Vercel | Static frontend hosting and builds |
+| Render | FastAPI backend hosting |
+
+---
+
+## ◈ Features
+
+Implemented and verifiable in the source code:
+
+- **Protein sequence input** — HP-model textarea with real-time H/P validation, residue counts, random
+  sequence generation, copy, and clear actions (`frontend/src/components/InputForm.jsx`).
+- **Quantum-classical simulation** — one backend run computes both the simulated-annealing baseline and
+  the quantum pipeline result for the same sequence (`main.py`).
+- **Classical and quantum energy comparison** — metric cards show both energies, their difference with a
+  direction indicator, and per-run pipeline labeling (`ResultsPanel.jsx`, `formatMetrics.js`).
+- **3D protein structure visualization** — backend lattice `positions` rendered as hydrophobic/polar
+  residues with bonds, hydrophobic contacts, orbit/zoom/pan, hover info, camera reset, auto-rotation,
+  and playback of backend folding frames (`ProteinViewer3D.jsx`). No structure is fabricated; missing
+  coordinates render an explicit empty state.
+- **Energy curve visualization** — the backend `energy_curve` annealing trajectory is plotted with an
+  animated line, custom dark tooltip, gradient accents, axes, and a QAOA final-energy reference line
+  (`EnergyChart.jsx`).
+- **Execution-time comparison** — classical and quantum solver runtimes plus total execution time are
+  displayed per run, with a session history table of past real responses.
+- **FastAPI backend integration** — centralized integration layer with network, HTTP, timeout,
+  malformed-response, and rejected-sequence error states (`services/projectIntegration.js`).
+
+Scientific honesty built into the UI:
+
+- Energies are HP-model lattice energies, not kcal/mol free energies.
+- Sequences of up to 18 residues take the QUBO → Ising → QAOA path; longer sequences take a backend
+  fast path that returns a classical-surrogate quantum value, and the dashboard labels those runs
+  accordingly instead of presenting them as executed QAOA results.
+
+---
+
+## ◈ API
+
+### `POST /simulate`
+
+Request body (the sequence is the only accepted input; solver parameters are fixed server-side):
+
+```json
+{
+  "sequence": "HPPH"
+}
+```
+
+Successful response (actual structure returned by `main.py`):
+
+```json
+{
+  "positions": [[0, 0, 0], [0, -1, 0], [0, -1, -1], [0, 0, -1]],
+  "animation": [[[0, 0, 0]], [[0, 0, 0], [0, 1, 0]]],
+  "sequence": "HPPH",
+  "energy_classical": -1.0,
+  "energy_quantum": -0.35,
+  "energy_curve": [0, -1, -1, 0],
+  "time_classical": 0.0834,
+  "time_quantum": 0.0002
+}
+```
+
+Response fields:
+
+| Field | Meaning |
+|---|---|
+| `sequence` | Uppercased HP sequence that was simulated |
+| `positions` | 3D lattice coordinates (one `[x, y, z]` per residue) of the best classical fold |
+| `animation` | Folding frames; frame *k* contains the first *k* residue positions, used by the 3D playback |
+| `energy_classical` | Best hydrophobic-contact energy found by the simulated-annealing baseline |
+| `energy_quantum` | Final energy associated with the quantum pipeline (QAOA path for ≤ 18 residues, backend surrogate value above that) |
+| `energy_curve` | Per-iteration annealing energies; one point per simulated-annealing iteration |
+| `time_classical` | Wall-clock seconds spent in the classical baseline |
+| `time_quantum` | Wall-clock seconds spent in the quantum stage |
+
+Invalid input returns HTTP 200 with `{"error": "Invalid sequence"}`, which the frontend surfaces as an
+error state. Interactive schema explorer: <https://quantum-protein-folding-api.onrender.com/docs>
+
+---
+
+## ◈ Deployment Configuration
+
+The frontend reads its backend base URL from one build-time environment variable:
+
+```env
+VITE_API_BASE_URL=https://quantum-protein-folding-api.onrender.com
+```
+
+This variable configures the frontend to communicate with the deployed Render API. When it is absent
+(local development), the frontend falls back to `http://127.0.0.1:8000`. Production builds fail
+deliberately if no API URL is configured, so a bundle can never silently ship the localhost fallback;
+`npm run build:local` opts into an intentional local-backend production build. No secrets, credentials,
+or private environment variables are required or documented here.
+
+---
+
+## ◈ Installation and Local Development
+
+### 01. Clone the Repository
+
+```bash
+git clone https://github.com/Renu436/quantum_protein_folding.git
+cd quantum_protein_folding
+```
+
+### 02. Create and Activate a Python Virtual Environment
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 03. Install Backend Dependencies
+
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 04. Start the FastAPI Server
+
+```bash
+uvicorn main:app --reload
+```
+
+Backend: <http://127.0.0.1:8000> · Swagger docs: <http://127.0.0.1:8000/docs>
+
+### 05. Install Frontend Dependencies
+
+```bash
+cd frontend
+npm install
+```
+
+### 06. Start the Vite Development Server
+
+```bash
+npm run dev
+```
+
+Frontend: <http://localhost:5173>. The dev server falls back to the local backend automatically; copy
+`frontend/.env.example` to `frontend/.env` to point local development at another backend.
+
+Optional checks:
+
+```bash
+npm run build          # production build (requires VITE_API_BASE_URL)
+npm run build:local    # production build intentionally targeting the local backend
+python scripts/smoke_test.py   # boots uvicorn and exercises POST /simulate
+```
+
+---
+
+## ◈ Project Structure
+
+```text
+quantum_protein_folding/
+│
+├── frontend/                     # React + Vite dashboard
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── EnergyChart.jsx
+│   │   │   ├── HeroSection.jsx
+│   │   │   ├── InputForm.jsx
+│   │   │   ├── Loader.jsx
+│   │   │   ├── MetricCard.jsx
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── ParticleBackground.jsx
+│   │   │   ├── ProteinViewer3D.jsx
+│   │   │   ├── ResultsPanel.jsx
+│   │   │   ├── SimulationConfig.jsx
+│   │   │   ├── SimulationControls.jsx
+│   │   │   └── Tooltip.jsx
+│   │   ├── pages/
+│   │   │   ├── Analysis.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Simulation.jsx
+│   │   │   └── Visualization.jsx
+│   │   ├── services/
+│   │   │   └── projectIntegration.js
+│   │   ├── hooks/
+│   │   │   └── useSimulation.js
+│   │   ├── utils/
+│   │   │   ├── exportResults.js
+│   │   │   ├── formatMetrics.js
+│   │   │   └── validation.js
+│   │   ├── config/
+│   │   │   └── apiConfig.js
+│   │   ├── styles/
+│   │   │   └── globals.css
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── .env.example
+│
+├── protein/                       # HP model core
+│   ├── animation.py               # Folding frames for 3D playback
+│   ├── energy3d.py                # H-H contact energy
+│   ├── lattice3d.py                # Self-avoiding 3D folds
+│   └── sequence.py                 # H/P validation
+│
+├── quantum/                       # Quantum pipeline
+│   ├── hamiltonian.py             # QUBO → Ising conversion
+│   ├── pauli_hamiltonian.py       # SparsePauliOp construction
+│   ├── qaoa_advanced.py           # QAOA execution
+│   └── qubo_3d_real.py            # QUBO formulation
+│
+├── classical/                     # Classical baselines
+│   ├── monte_carlo.py             # Legacy module (not used by /simulate)
+│   └── simulated_annealing.py     # Annealing baseline + energy curve
+│
+├── scripts/
+│   └── smoke_test.py               # End-to-end backend smoke test
+│
+├── tests/
+│   └── test_qubo.py                # QUBO/Ising unit tests
+│
+├── utils/
+│   └── timer.py                    # Execution timing
+│
+├── assets/
+│   └── quantum-protein-folding-workflow.svg
+│
+├── main.py                         # FastAPI app and /simulate endpoint
+├── config.py                       # Project constants
+├── requirements.txt
+└── README.md
+```
+
+---
+
 ## ◈ Scientific Foundation
 
-### 01. Hydrophobic-Polar (HP) Model
+### Hydrophobic-Polar (HP) Model
 
 The HP model simplifies protein sequences into two residue types:
 
@@ -68,9 +400,8 @@ The HP model simplifies protein sequences into two residue types:
 | H | Hydrophobic | Tends to form contacts with other hydrophobic residues |
 | P | Polar | Represents polar residues |
 
-The objective is to identify a valid protein conformation that maximizes non-consecutive hydrophobic interactions.
-
-The energy function is:
+The objective is to identify a valid protein conformation that maximizes non-consecutive hydrophobic
+interactions. The energy function is:
 
 \[
 E(S)=-\sum_{(i,j)\in C(S)}\delta_{H_i,H_j}
@@ -81,22 +412,12 @@ Where:
 - \(S\) represents a protein conformation.
 - \(C(S)\) represents non-consecutive neighboring residue pairs.
 - \(\delta_{H_i,H_j}=1\) when both residues are hydrophobic.
-- Lower energy corresponds to a more favorable HP-model conformation.
 
-### 02. Quantum Approximate Optimization Algorithm
+Lower energy corresponds to a more favorable HP-model conformation.
 
-QAOA is a hybrid quantum-classical algorithm designed for combinatorial optimization.
+### Quantum Approximate Optimization Algorithm
 
-The implementation explores:
-
-- Binary optimization variable encoding.
-- Cost Hamiltonian construction.
-- Mixer Hamiltonian construction.
-- Parameterized quantum circuits.
-- Measurement and objective evaluation.
-- Classical parameter optimization.
-
-The QAOA state is represented as:
+QAOA is a hybrid quantum-classical algorithm for combinatorial optimization. The QAOA state is:
 
 \[
 |\gamma,\beta\rangle =
@@ -104,350 +425,42 @@ U_M(\beta_p)U_C(\gamma_p)\cdots
 U_M(\beta_1)U_C(\gamma_1)|+\rangle^{\otimes n}
 \]
 
-The algorithm iteratively optimizes the circuit parameters to search for low-energy solutions.
+The project builds the cost Hamiltonian from the folding QUBO, executes the parameterized circuit on a
+Qiskit simulator, and optimizes the circuit angles classically.
 
-### 03. Hybrid Optimization
+### Hybrid Pipeline
 
-The project combines quantum and classical computation:
-
-1. Generate the protein sequence.
-2. Construct the HP lattice optimization problem.
-3. Encode the optimization problem.
-4. Execute QAOA or a quantum simulator.
-5. Evaluate candidate conformations.
-6. Apply classical refinement and validation.
-7. Compare the resulting energies.
-
----
-
-## ◈ System Architecture
-
-<div align="center">
-
-```mermaid
-flowchart TD
-    A["React + Vite Frontend"] --> B["FastAPI Backend"]
-    B --> C["Protein Sequence Processor"]
-    C --> D["3D HP Model"]
-    D --> E["Optimization Formulation"]
-    E --> F["QAOA Quantum Module"]
-    E --> G["Classical Optimization"]
-    F --> H["Solution Evaluation"]
-    G --> H
-    H --> I["Energy & Performance Analysis"]
-    I --> J["3D Protein Visualization"]
-    J --> A
-
-    style A fill:#172554,stroke:#38BDF8,color:#fff
-    style F fill:#312E81,stroke:#A78BFA,color:#fff
-    style G fill:#064E3B,stroke:#34D399,color:#fff
-    style J fill:#164E63,stroke:#22D3EE,color:#fff
-```
-
-</div>
-
-### Architecture Components
-
-| Module | Responsibility |
-|---|---|
-| Frontend | User interaction and visualization |
-| FastAPI | API endpoints and orchestration |
-| Protein | Sequence processing and HP modeling |
-| Quantum | QAOA formulation and execution |
-| Classical | Classical optimization algorithms |
-| Utils | Shared utilities and validation |
-| Scripts | Experiment execution and analysis |
-| Tests | Unit and integration testing |
+1. Validate and uppercase the HP sequence.
+2. Generate self-avoiding 3D lattice folds.
+3. Evaluate hydrophobic-contact energies.
+4. Formulate the QUBO and convert it to an Ising Hamiltonian.
+5. Execute QAOA (≤ 18 residues) or the backend surrogate path.
+6. Return energies, runtimes, lattice positions, and folding frames.
+7. Render results, charts, and the interactive 3D structure in the frontend.
 
 ---
 
-## ◈ Technology Stack
+## ◈ Future Enhancements
 
-<div align="center">
+Planned, not yet implemented:
 
-### Frontend
-
-<img src="https://skillicons.dev/icons?i=react,typescript,vite,tailwind" />
-
-### Backend & Scientific Computing
-
-<img src="https://skillicons.dev/icons?i=python,fastapi" />
-
-### Quantum Computing
-
-<img src="https://img.shields.io/badge/Qiskit-6929C4?style=for-the-badge&logo=qiskit&logoColor=white" />
-<img src="https://img.shields.io/badge/Qiskit_Optimization-5B2C91?style=for-the-badge" />
-<img src="https://img.shields.io/badge/DOcplex-052FAD?style=for-the-badge" />
-
-### Scientific Libraries
-
-<img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" />
-<img src="https://img.shields.io/badge/NetworkX-143?style=for-the-badge&logo=networkx&logoColor=white" />
-<img src="https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge" />
-
-</div>
+- Benchmark harness comparing annealing, Monte Carlo, and QAOA across sequence sets.
+- Real QAOA execution for sequences longer than 18 residues via deeper circuits or decomposition.
+- Noise-aware QAOA and adaptive circuit depth on IBM Quantum Runtime.
+- Energy-landscape visualization beyond the returned annealing trajectory.
+- Persistent experiment history and shareable run links.
+- Alternative lattice geometries and richer energy functions.
 
 ---
 
-## ◈ Project Structure
-
-```text
-quantum_protein_folding/
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── visualization/
-│   │   ├── services/
-│   │   └── App.jsx
-│   ├── public/
-│   └── package.json
-│
-├── protein/
-│   ├── hp_model.py
-│   ├── sequence.py
-│   ├── lattice.py
-│   └── energy.py
-│
-├── quantum/
-│   ├── qaoa.py
-│   ├── circuit.py
-│   ├── optimizer.py
-│   └── simulator.py
-│
-├── classical/
-│   ├── optimizer.py
-│   ├── simulated_annealing.py
-│   └── baseline.py
-│
-├── scripts/
-│   ├── run_experiment.py
-│   └── benchmark.py
-│
-├── tests/
-│   ├── test_hp_model.py
-│   ├── test_quantum.py
-│   └── test_classical.py
-│
-├── utils/
-│   ├── metrics.py
-│   └── validation.py
-│
-├── main.py
-├── config.py
-├── requirements.txt
-└── README.md
-```
-
----
-
-## ◈ Optimization Pipeline
-
-<div align="center">
-
-```mermaid
-flowchart LR
-    A["Input Sequence"] --> B["HP Encoding"]
-    B --> C["3D Lattice"]
-    C --> D["Energy Function"]
-    D --> E["QUBO / Ising"]
-    E --> F["QAOA"]
-    E --> G["Classical Solver"]
-    F --> H["Compare Results"]
-    G --> H
-    H --> I["3D Visualization"]
-```
-
-</div>
-
-### Optimization Approaches
-
-**Quantum Optimization**
-- QAOA-based solution search.
-- Parameterized circuit execution.
-- Quantum simulation.
-- Expected energy evaluation.
-
-**Classical Optimization**
-- Baseline optimization.
-- Simulated annealing.
-- Constraint validation.
-- Energy minimization.
-
-**Important:** Quantum and classical methods are evaluated under comparable problem constraints. QAOA is an experimental optimization approach here, not a guarantee of quantum advantage or biologically accurate protein structures.
-
----
-
-## ◈ Visualization & Results
-
-The platform is designed to provide an interactive view of the protein folding process.
-
-### Visualization Capabilities
-
-- 3D lattice-based protein representation.
-- Hydrophobic and polar residue differentiation.
-- Protein chain connectivity.
-- Hydrophobic interaction visualization.
-- Optimized conformation rendering.
-- Energy and optimization comparison.
-
-### Performance Analysis
-
-The experimental evaluation focuses on:
-
-| Metric | Purpose |
-|---|---|
-| Final Energy | Measures the quality of the conformation |
-| Validity | Checks lattice and chain constraints |
-| Runtime | Measures optimization time |
-| QAOA Parameters | Tracks circuit optimization |
-| Classical Energy | Establishes a baseline |
-| Solution Quality | Compares valid candidate solutions |
-
-*Actual experimental measurements and plots will be added as the implementation and benchmark experiments are completed.*
-
----
-
-## ◈ Installation & Setup
-
-### Prerequisites
-
-- Python 3.10+
-- Node.js 18+
-- npm
-- Git
-
-### 01. Clone Repository
-
-```bash
-git clone https://github.com/Renu436/quantum_protein_folding.git
-
-cd quantum_protein_folding
-```
-
-### 02. Create Python Environment
-
-```bash
-python3 -m venv venv
-
-source venv/bin/activate
-```
-
-### 03. Install Backend Dependencies
-
-```bash
-pip install --upgrade pip
-
-pip install -r requirements.txt
-```
-
-### 04. Start Backend
-
-```bash
-uvicorn main:app --reload
-```
-
-Backend:
-
-```text
-http://127.0.0.1:8000
-```
-
-API Documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-### 05. Start Frontend
-
-Open another terminal:
-
-```bash
-cd frontend
-
-npm install
-
-npm run dev
-```
-
-Frontend:
-
-```text
-http://localhost:5173
-```
-
-### 06. Configure the Backend API URL
-
-The frontend reads its backend URL from the `VITE_API_BASE_URL` environment
-variable at build time and falls back to `http://127.0.0.1:8000` only when the
-variable is absent (local development).
-
-```bash
-cd frontend
-
-cp .env.example .env      # local override, never committed
-npm run dev
-```
-
-Production builds fail deliberately when no API URL is configured, so a bundle
-can never silently ship the localhost fallback. Vercel deployment: open the
-project → Settings → Environment Variables → add
-`VITE_API_BASE_URL = https://quantum-protein-folding-api.onrender.com` for
-Production (and Preview if desired) → redeploy. To build a production bundle
-that intentionally targets the local backend, run `npm run build:local`.
-
-
----
-
-## ◈ Research Roadmap
-
-- [x] Define project concept and research direction
-- [x] Select HP model and QAOA approach
-- [ ] Implement 3D HP lattice representation
-- [ ] Develop protein energy evaluation
-- [ ] Formulate constrained optimization problem
-- [ ] Implement QAOA with Qiskit
-- [ ] Implement classical optimization baselines
-- [ ] Develop FastAPI backend
-- [ ] Build interactive React frontend
-- [ ] Integrate 3D protein visualization
-- [ ] Conduct comparative experiments
-- [ ] Analyze optimization performance
-- [ ] Explore IBM Quantum Runtime integration
-
----
-
-## ◈ Future Research Directions
-
-**Quantum Computing**
-- IBM Quantum hardware integration.
-- Noise-aware QAOA.
-- Adaptive circuit depth.
-- Improved optimization strategies.
-
-**Computational Biology**
-- Larger HP sequences.
-- Alternative lattice representations.
-- More sophisticated energy functions.
-- Exploration of biologically informed constraints.
-
-**Visualization & Platform**
-- Three.js-based molecular visualization.
-- Interactive optimization tracking.
-- Experiment history and benchmarking.
-- Cloud-based research deployment.
-
----
-
-## ◈ References & Learning Resources
+## ◈ References
 
 - [Qiskit Documentation](https://docs.quantum.ibm.com/)
 - [Qiskit Optimization](https://qiskit-community.github.io/qiskit-optimization/)
 - [IBM Quantum Learning](https://quantum.cloud.ibm.com/learning)
 - [FastAPI Documentation](https://fastapi.tiangolo.com/)
-- [NetworkX Documentation](https://networkx.org/documentation/stable/)
+- [React Three Fiber](https://r3f.docs.pmnd.rs/)
+- [Recharts](https://recharts.org/)
 - [NumPy Documentation](https://numpy.org/doc/)
 
 ---
@@ -458,16 +471,10 @@ that intentionally targets the local backend, run `npm run build:local`.
 
 *Exploring how quantum algorithms can approach complex biological optimization problems.*
 
-<br/>
-
 **Developed by Maddineni Renuka Chowdary**
 
 <a href="https://github.com/Renu436">GitHub</a>
 &nbsp; · &nbsp;
 <a href="https://www.linkedin.com/in/renuka-maddineni/">LinkedIn</a>
-
-<br/><br/>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:312E81,50:172554,100:080B1A&height=100&section=footer" width="100%" />
 
 </div>
