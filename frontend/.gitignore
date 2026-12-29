@@ -2,3 +2,9 @@ node_modules
 dist
 *.local
 .DS_Store
+
+# Environment files can carry deployment values; never commit them.
+# .env.example stays tracked as documentation.
+.env
+.env.*
+!.env.example

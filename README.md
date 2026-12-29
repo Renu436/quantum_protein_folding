@@ -378,6 +378,27 @@ Frontend:
 http://localhost:5173
 ```
 
+### 06. Configure the Backend API URL
+
+The frontend reads its backend URL from the `VITE_API_BASE_URL` environment
+variable at build time and falls back to `http://127.0.0.1:8000` only when the
+variable is absent (local development).
+
+```bash
+cd frontend
+
+cp .env.example .env      # local override, never committed
+npm run dev
+```
+
+Production builds fail deliberately when no API URL is configured, so a bundle
+can never silently ship the localhost fallback. Vercel deployment: open the
+project → Settings → Environment Variables → add
+`VITE_API_BASE_URL = https://quantum-protein-folding-api.onrender.com` for
+Production (and Preview if desired) → redeploy. To build a production bundle
+that intentionally targets the local backend, run `npm run build:local`.
+
+
 ---
 
 ## ◈ Research Roadmap
