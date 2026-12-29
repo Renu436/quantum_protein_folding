@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-abyss-950: #04060f;
+  --color-abyss-900: #070b1a;
+  --color-navy-950: #080b1a;
+  --color-navy-900: #0b1120;
+  --color-navy-800: #101a33;
+  --color-navy-700: #17233f;
+  --color-cyan-glow: #22d3ee;
+  --color-violet-glow: #a78bfa;
+  --color-indigo-glow: #818cf8;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  font-family: var(--font-body);
+  color: #dbe4f4;
+  background-color: var(--color-abyss-950);
+  background-image:
+    radial-gradient(60rem 40rem at 12% -8%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(52rem 38rem at 88% 4%, rgba(139, 92, 246, 0.16), transparent 62%),
+    radial-gradient(70rem 50rem at 50% 110%, rgba(37, 99, 235, 0.14), transparent 60%),
+    linear-gradient(180deg, #04060f 0%, #070b1a 45%, #04060f 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+  color: #f0f9ff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #070b1a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.5), rgba(167, 139, 250, 0.5));
+  border-radius: 999px;
+  border: 2px solid #070b1a;
+}
+
+@utility glass-panel {
+  background: linear-gradient(160deg, rgba(16, 26, 51, 0.72), rgba(9, 13, 28, 0.58));
+  border: 1px solid rgba(125, 152, 214, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 18px 44px -22px rgba(2, 6, 23, 0.9),
+    inset 0 1px 0 rgba(148, 173, 226, 0.09);
+}
+
+@utility glass-inset {
+  background: rgba(8, 12, 26, 0.55);
+  border: 1px solid rgba(125, 152, 214, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, #67e8f9 0%, #818cf8 48%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.55), 0 0 22px rgba(34, 211, 238, 0.28);
+}
+
+input,
+textarea,
+button {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
